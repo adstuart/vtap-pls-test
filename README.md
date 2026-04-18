@@ -20,6 +20,14 @@ Per the official docs, the vTAP source and destination must have IP connectivity
 
 This repo documents a series of experiments attempting to bridge vTAP from a source VM in one VNet to a collector in a completely isolated VNet (no peering, no VPN, no ExpressRoute) by routing mirrored traffic through Azure Private Link Service + Private Endpoint. Spoiler: the naive approach is blocked by Azure Resource Manager, but a proxy-VM workaround does succeed.
 
+### Why this scenario matters
+
+This is a pretty common shape of requirement in the real world: a **managed service provider** wants to offer a packet-capture / NDR / IDS service to its customers, host the collector fleet in its **own isolated provider VNet**, and let each customer's tap source live in **their** VNet — with no peering, VPN, or ExpressRoute between the two. Private Link is the obvious building block for "service in one VNet, consumer in another, no routed connectivity" — so the natural question is whether vTAP's destination can be a Private Endpoint. Today, as this lab shows, it can't: the platform explicitly forbids PE/PLS NICs as vTAP destinations. Maybe a future iteration of vTAP will support PE destinations natively; it doesn't today.
+
+### Caveat on the workaround
+
+To be clear: putting an extra Linux VM in every customer VNet purely to DNAT VXLAN onto a Private Endpoint is **not a realistic production pattern** for a managed service. It pushes a stateful per-customer hop, an OS to patch, and a forwarding-plane SPOF into the consumer's environment — exactly the things a Private-Link-based service is meant to avoid. I'm sharing the lab anyway because going through the exercise was the clearest way for me to internalise *why* the limitation exists and *where* exactly ARM draws the line, and the evidence may save someone else the same round trip.
+
 ## TL;DR for the impatient
 
 - ✅ **What works:** a lightweight Linux **proxy VM** in the source VNet, with iptables DNAT UDP/4789 → PE private IP (**Scenario B2**). VXLAN mirror lands on a collector in a non-peered VNet, inner HTTP intact.
