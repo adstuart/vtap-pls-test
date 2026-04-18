@@ -1,0 +1,53 @@
+Enable succeeded: 
+[stdout]
+<client-public-ip>.38706 > 10.30.1.4.80: Flags [.], cksum 0xc399 (correct), seq 1, ack 1, win 63, options [nop,nop,TS val 37520686 ecr 2533553496], length 0
+06:42:16.327533 c4:ca:2b:dc:39:80 > 70:a8:a5:75:60:1a, ethertype IPv4 (0x0800), length 191: (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 177)
+    10.30.1.4.64247 > 10.30.4.4.4789: [no cksum] VXLAN, flags [I] (0x08), vni 27
+7c:1e:52:1e:26:5c > 70:a8:a5:4c:a2:c9, ethertype IPv4 (0x0800), length 141: (tos 0x0, ttl 64, id 41815, offset 0, flags [DF], proto TCP (6), length 127)
+    <client-public-ip>.38706 > 10.30.1.4.80: Flags [P.], cksum 0xac21 (correct), seq 1:76, ack 1, win 63, options [nop,nop,TS val 37520686 ecr 2533553496], length 75: HTTP, length: 75
+	GET / HTTP/1.1
+	Host: <src-public-ip>
+	User-Agent: curl/8.5.0
+	Accept: */*
+	
+06:42:16.327537 70:a8:a5:75:60:1a > 12:34:56:78:9a:bc, ethertype IPv4 (0x0800), length 191: (tos 0x0, ttl 63, id 0, offset 0, flags [none], proto UDP (17), length 177)
+    10.30.4.4.64247 > 10.30.3.4.4789: [no cksum] VXLAN, flags [I] (0x08), vni 27
+7c:1e:52:1e:26:5c > 70:a8:a5:4c:a2:c9, ethertype IPv4 (0x0800), length 141: (tos 0x0, ttl 64, id 41815, offset 0, flags [DF], proto TCP (6), length 127)
+    <client-public-ip>.38706 > 10.30.1.4.80: Flags [P.], cksum 0xac21 (correct), seq 1:76, ack 1, win 63, options [nop,nop,TS val 37520686 ecr 2533553496], length 75: HTTP, length: 75
+	GET / HTTP/1.1
+	Host: <src-public-ip>
+	User-Agent: curl/8.5.0
+	Accept: */*
+	
+06:42:16.327956 c4:ca:2b:dc:39:80 > 70:a8:a5:75:60:1a, ethertype IPv4 (0x0800), length 116: (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 102)
+    10.30.1.4.64247 > 10.30.4.4.4789: [no cksum] VXLAN, flags [I] (0x08), vni 27
+70:a8:a5:4c:a2:c9 > 12:34:56:78:9a:bc, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 4942, offset 0, flags [DF], proto TCP (6), length 52)
+    10.30.1.4.80 > <client-public-ip>.38706: Flags [.], cksum 0xc18f (correct), seq 1, ack 76, win 509, options [nop,nop,TS val 2533553497 ecr 37520686], length 0
+06:42:16.327959 70:a8:a5:75:60:1a > 12:34:56:78:9a:bc, ethertype IPv4 (0x0800), length 116: (tos 0x0, ttl 63, id 0, offset 0, flags [none], proto UDP (17), length 102)
+    10.30.4.4.64247 > 10.30.3.4.4789: [no cksum] VXLAN, flags [I] (0x08), vni 27
+70:a8:a5:4c:a2:c9 > 12:34:56:78:9a:bc, ethertype IPv4 (0x0800), length 66: (tos 0x0, ttl 64, id 4942, offset 0, flags [DF], proto TCP (6), length 52)
+    10.30.1.4.80 > <client-public-ip>.38706: Flags [.], cksum 0xc18f (correct), seq 1, ack 76, win 509, options [nop,nop,TS val 2533553497 ecr 37520686], length 0
+06:42:16.366254 c4:ca:2b:dc:39:80 > 70:a8:a5:75:60:1a, ethertype IPv4 (0x0800), length 415: (tos 0x0, ttl 64, id 0, offset 0, flags [none], proto UDP (17), length 401)
+    10.30.1.4.64247 > 10.30.4.4.4789: [no cksum] VXLAN, flags [I] (0x08), vni 27
+70:a8:a5:4c:a2:c9 > 12:34:56:78:9a:bc, ethertype IPv4 (0x0800), length 365: (tos 0x0, ttl 64, id 4943, offset 0, flags [DF], proto TCP (6), length 351)
+    10.30.1.4.80 > <client-public-ip>.38706: Flags [P.], cksum 0x1e9d (correct), seq 1:300, ack 76, win 509, options [nop,nop,TS val 2533553536 ecr 37520686], length 299: HTTP, length: 299
+	HTTP/1.1 200 OK
+	Server: nginx/1.18.0 (Ubuntu)
+	Date: Sat, 18 Apr 2026 06:42:16 GMT
+	Content-Type: text/html
+	Content-Length: 54
+	Last-Modified: Sat, 18 Apr 2026 06:15:36 GMT
+	Connection: keep-alive
+	ETag: "69e32188-36"
+	Accept-Ranges: bytes
+	
+	<h1>vTAP+PLS source VM</h1><p>Host vtappls-vm-src</p>
+06:42:16.366289 70:a8:a5:75:60:1a > 12:34:56:78:9a:bc, ethertype IPv4 (0x0800), length 415: (tos 0x0, ttl 63, id 0, offset 0, flags [none], proto UDP (17), length 401)
+    10.30.4.4.64247 > 10.30.3.4.4789: [no cksum] VXLAN, flags [I] (0x08), vni 27
+70:a8:a5:4c:a2:c9 > 12:34:56:78:9a:bc, ethertype IPv4 (0x0800), length 365: (tos 0x0, ttl 64, id 4943, offset 0, flags [DF], proto TCP (6), length 351)
+    10.30.1.4.80 > <client-public-ip>.38706: Flags [P.], cksum 0x1e9d (correct), seq 1:300, ack 76, win 509, options [nop,nop,TS val 2533553536 ecr 37520686], length 299: HTTP, length: 299
+	HTTP/1.1 200 OK
+	Server: nginx/1.18.0 (Ubuntu)
+
+[stderr]
+

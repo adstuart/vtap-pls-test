@@ -1,0 +1,30 @@
+#cloud-config
+package_update: true
+packages:
+  - iptables
+  - iptables-persistent
+  - tcpdump
+  - socat
+write_files:
+  - path: /etc/sysctl.d/99-ipforward.conf
+    content: |
+      net.ipv4.ip_forward=1
+      net.ipv4.conf.all.rp_filter=0
+      net.ipv4.conf.default.rp_filter=0
+  - path: /usr/local/bin/setup-forward.sh
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      set -eux
+      PE_IP="${PE_IP:-10.30.3.4}"
+      sysctl --system
+      iptables -t nat -F PREROUTING
+      iptables -t nat -F POSTROUTING
+      iptables -t nat -A PREROUTING -p udp --dport 4789 -j DNAT --to-destination ${PE_IP}:4789
+      iptables -t nat -A POSTROUTING -p udp -d ${PE_IP} --dport 4789 -j MASQUERADE
+      iptables -P FORWARD ACCEPT
+      iptables -t nat -L -n -v
+runcmd:
+  - [ sysctl, --system ]
+  - [ bash, -c, "PE_IP=10.30.3.4 /usr/local/bin/setup-forward.sh" ]
+  - [ bash, -c, "iptables-save > /etc/iptables/rules.v4 || true" ]
